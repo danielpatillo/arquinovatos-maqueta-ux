@@ -1,0 +1,159 @@
+.student-atlas {
+  --map-ink: #f2f2eb;
+  --map-muted: #bcc4bc;
+  --map-border: #b5c5af45;
+  --map-accent: #e5ed8d;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--map-ink);
+  background: #111916;
+  color-scheme: dark;
+}
+.student-atlas::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(180deg, #101916 2%, #101916dd 49%, #10191680 100%),
+    url('assets/campus-noche.png') center 65% / cover;
+}
+.atlas--landing .atlas-inner { width: min(1360px, 92%); margin: auto; padding: 56px 0 35px; }
+.atlas--campus { border: 1px solid var(--map-border); border-radius: 16px; }
+.atlas--campus .atlas-inner { padding: 27px clamp(12px, 3vw, 36px) 24px; }
+.atlas-heading { margin-bottom: 17px; }
+.atlas-heading h2 {
+  margin: 0 0 10px;
+  font-size: clamp(33px, 4.4vw, 64px);
+  font-weight: 570;
+  line-height: 1.08;
+  letter-spacing: -.06em;
+}
+.atlas-heading p { margin: 0; color: var(--map-muted); font-size: 13px; }
+.atlas-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 24%); gap: clamp(16px, 3vw, 42px); align-items: stretch; }
+.atlas-stage { position: relative; min-width: 0; overflow: hidden; border-radius: 9px; }
+.atlas-stage svg { display: block; width: 100%; height: clamp(270px, 36vw, 480px); overflow: hidden; touch-action: none; }
+.atlas-stage svg.can-pan { cursor: grab; }
+.atlas-stage svg.is-dragging, .atlas-stage svg.is-dragging :is(.map-country, .map-region) { cursor: grabbing; }
+.map-country {
+  vector-effect: non-scaling-stroke;
+  fill: #263530;
+  stroke: #afb8a9;
+  stroke-opacity: .54;
+  stroke-width: .7px;
+  cursor: pointer;
+  transition: fill .22s ease, fill-opacity .22s ease, stroke .22s ease;
+}
+.map-country.has-count { fill: var(--map-accent); fill-opacity: var(--map-intensity); }
+.map-country.is-selected { stroke: var(--map-accent); stroke-opacity: 1; stroke-width: 1.4px; }
+.map-country.is-hovered { fill: #e8e4ce; fill-opacity: .95; stroke: #fff8df; stroke-opacity: 1; stroke-width: 1.5px; }
+.atlas-regions { display: none; }
+.atlas-regions.is-visible { display: inline; }
+.atlas-stage svg:has(.atlas-regions.is-visible .map-region) .map-country.is-selected { visibility: hidden; }
+.map-region {
+  cursor: pointer;
+  vector-effect: non-scaling-stroke;
+  fill: color-mix(in srgb, var(--map-accent) 22%, #263530);
+  stroke: var(--map-ink);
+  stroke-opacity: .57;
+  stroke-width: .65px;
+  transition: fill .22s ease, stroke .22s ease;
+}
+.map-region.has-count { fill: color-mix(in srgb, var(--map-accent) 75%, #263530); }
+.map-region.is-selected, .map-region.is-hovered { fill: #f3e3b1; stroke: #fff8df; stroke-opacity: 1; stroke-width: 1.5px; }
+.atlas-zoom { position: absolute; top: 12px; right: 10px; display: grid; gap: 5px; }
+.atlas-zoom button {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  border: 1px solid var(--map-border);
+  border-radius: 50%;
+  background: #17211ee8;
+  color: var(--map-ink);
+  font-size: 19px;
+}
+.atlas-zoom button:hover:not(:disabled) { border-color: var(--map-accent); color: var(--map-accent); }
+.atlas-zoom button:disabled { opacity: .42; cursor: default; }
+.atlas-tooltip {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--map-border);
+  border-radius: 8px;
+  background: #161c1b;
+  box-shadow: 0 8px 20px #0006;
+  color: var(--map-ink);
+  font-size: 12px;
+  pointer-events: none;
+}
+.atlas-tooltip[hidden] { display: none; }
+.atlas-tooltip span { color: var(--map-muted); font-size: 11px; }
+.atlas-country-panel {
+  min-width: 0;
+  align-self: center;
+  padding: 20px;
+  border: 1px solid var(--map-border);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #202b26ed, #101816e6);
+}
+.atlas-country-panel label, .atlas-region-title { display: block; color: var(--map-muted); font-size: 11px; font-weight: 650; }
+.atlas-country-panel select {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 7px;
+  padding: 8px 9px;
+  border: 1px solid var(--map-border);
+  border-radius: 7px;
+  background: #131d1a;
+  color: var(--map-ink);
+  font-size: 12px;
+}
+.atlas-data h3 { margin: 21px 0 3px; font-size: clamp(19px, 2.1vw, 29px); font-weight: 650; letter-spacing: -.04em; }
+.atlas-data p { color: var(--map-muted); font-size: 12px; line-height: 1.5; }
+.atlas-data .atlas-total { margin: 0 0 18px; color: var(--map-accent); font-weight: 750; }
+.atlas-data ul { max-height: 174px; margin: 7px 0 12px; padding: 0; overflow: auto; list-style: none; scrollbar-width: thin; }
+.atlas-data li { border-bottom: 1px solid var(--map-border); }
+.atlas-data li button {
+  display: flex;
+  justify-content: space-between;
+  gap: 13px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 3px;
+  border: 0;
+  background: transparent;
+  color: var(--map-ink);
+  text-align: left;
+  font-size: 11px;
+}
+.atlas-data li button:hover, .atlas-data li button[aria-pressed="true"], .atlas-data .atlas-region-detail { color: var(--map-accent); }
+.atlas-data li button:focus-visible { outline-offset: -2px; }
+.atlas-data li strong { font-variant-numeric: tabular-nums; }
+.atlas-data small, .atlas-footer small { color: var(--map-muted); font-size: 10px; }
+.atlas-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 9px; padding-top: 18px; }
+.student-atlas :focus-visible { outline: 2px solid var(--map-accent); outline-offset: 2px; }
+@media (max-width: 890px) {
+  .atlas--campus .atlas-layout { grid-template-columns: minmax(0, 1fr); }
+  .atlas--campus .atlas-stage svg { height: clamp(220px, 41vw, 360px); }
+}
+@media (max-width: 660px) {
+  .atlas--landing .atlas-inner { padding: 37px 0 23px; }
+  .atlas-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .atlas-stage svg, .atlas--campus .atlas-stage svg { height: clamp(165px, 53vw, 275px); }
+  .atlas-zoom { right: 5px; top: 4px; }
+  .atlas-zoom button { width: 34px; height: 34px; }
+  .atlas-country-panel { padding: 14px; }
+  .atlas-data h3 { margin-top: 14px; }
+  .atlas-data li button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-country, .map-region { transition: none; }
+}

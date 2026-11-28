@@ -1,0 +1,91 @@
+:root { color-scheme: only light; }
+:root[data-app-area="campus"][data-campus-theme="dark"] { color-scheme: only dark; }
+
+.c-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid #40504a;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.c-theme-toggle:hover { background: #27322e; }
+.c-theme-icon { font-size: 17px; line-height: 1; }
+.c-top-actions > a[aria-label="Mensajes"] { font-size: 18px; }
+.c-topbar > div:first-child, .c-breadcrumb { min-width: 0; }
+.c-breadcrumb { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.c-top-actions { flex-shrink: 0; }
+
+:root[data-campus-theme="light"] :is(.c-shell, .c-modal) {
+  --ink: #2a2724;
+  --subtle: #625e57;
+  --line: #e0d9d0;
+  --panel: #fffefb;
+  --accent: #8a5434;
+  --surface: #f7f5f0;
+  --soft: #efeae2;
+  --selected: #ece3d8;
+  --control-border: #c7bdb1;
+  color: var(--ink);
+}
+:root[data-campus-theme="light"] .c-shell { background: var(--surface); }
+:root[data-campus-theme="light"] :is(.c-sidebar, .c-topbar) { background: var(--panel); border-color: var(--line); }
+:root[data-campus-theme="light"] .c-brand img { filter: none; }
+:root[data-campus-theme="light"] :is(.c-workspace-switch, .c-media-fields, .c-conversation .c-bubble) { background: var(--soft); }
+:root[data-campus-theme="light"] :is(.c-workspace-switch a.is-active, .c-contact.is-active, .c-row-link:hover, .c-theme-toggle:hover) { background: var(--selected); color: var(--ink); }
+:root[data-campus-theme="light"] :is(.c-workspace-switch a, .c-nav-group p, .c-nav-item span, .c-side-bottom, .c-breadcrumb, .c-breadcrumb span) { color: var(--subtle); }
+:root[data-campus-theme="light"] :is(.c-nav-item, .c-tab, .c-lesson-link, .c-editor-item, .c-back) { color: var(--subtle) !important; }
+:root[data-campus-theme="light"] :is(.c-nav-item:hover, .c-nav-item.is-active, .c-lesson-link.is-active, .c-editor-item.is-active) { background: var(--selected); color: var(--ink) !important; }
+:root[data-campus-theme="light"] .c-nav-item.is-active span { color: var(--accent); }
+:root[data-campus-theme="light"] :is(.c-breadcrumb strong, .c-field, .c-check, .c-details, .c-quote, .c-quick strong, .c-editor-outline details, .c-fieldset legend) { color: var(--ink); }
+:root[data-campus-theme="light"] :is(.c-person > span, .c-top-profile, .c-initials, .c-author > span, .c-contact > span, .c-avatar-large) { background: #e7d7c9; color: #463528; }
+:root[data-campus-theme="light"] :is(.c-panel, .c-list, .c-row, .c-course-row, .c-library-card, .c-course-card, .c-outline, .c-editor-outline,
+  .c-messenger, .c-messenger > aside, .c-conversation-top, .c-compose, .c-profile-head, .c-stats > div, .c-quick a, .c-media-fields, .c-folder, .c-resource) { border-color: var(--line); }
+:root[data-campus-theme="light"] .c-library-card { background: var(--panel); }
+:root[data-campus-theme="light"] :is(.c-library-card small, .c-resource small, .c-help, .c-outline h3, .c-lesson-link small,
+  .c-editor-item small, .c-post-actions, .c-contact small, .c-conversation-top small, .c-bubble small, .c-benefit > small, .c-stats small, .c-stats span) { color: var(--subtle); }
+:root[data-campus-theme="light"] :is(.c-course-copy .c-inline a, .c-eyebrow, .c-library-card span, .c-benefit > span,
+  .c-folder > span, .c-resource button, .c-review-score span, .c-quick a) { color: var(--accent); }
+:root[data-campus-theme="light"] .c-text-link { color: var(--accent) !important; }
+:root[data-campus-theme="light"] :is(.c-tab.is-active, .c-row-icon) { color: var(--accent) !important; border-bottom-color: var(--accent); }
+:root[data-campus-theme="light"] .c-row-icon { background: var(--soft); }
+:root[data-campus-theme="light"] :is(.c-theme-toggle, .c-icon-button, .c-menu, .c-close, .c-fieldset, .c-badge) { border-color: var(--control-border); }
+:root[data-campus-theme="light"] .c-badge { color: var(--subtle); }
+:root[data-campus-theme="light"] .c-badge.success { color: #405f42; border-color: #9eae99; background: #edf2e9; }
+:root[data-campus-theme="light"] :is(.c-btn, .c-file-button) { background: var(--soft); border-color: var(--control-border); color: var(--ink); }
+:root[data-campus-theme="light"] .c-btn.outline { background: transparent; }
+:root[data-campus-theme="light"] .c-btn.lime { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-campus-theme="light"] :is(.c-btn:hover, .c-file-button:hover) { border-color: var(--accent); }
+:root[data-campus-theme="light"] :is(.c-search, .c-field input, .c-field select, .c-field textarea, .c-lesson-tabs select, .c-compose input, .c-shell option, .c-modal option) {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--control-border);
+}
+:root[data-campus-theme="light"] :is(.c-search, .c-field input, .c-field select, .c-field textarea, .c-compose input):focus { border-color: var(--accent); box-shadow: 0 0 0 2px #97573226; }
+:root[data-campus-theme="light"] :is(.c-shell, .c-modal) :focus-visible { outline-color: var(--accent); }
+:root[data-campus-theme="light"] .c-check input { accent-color: var(--accent); }
+:root[data-campus-theme="light"] .c-divider { background: var(--line); }
+:root[data-campus-theme="light"] .c-quote { border-color: #ab7d5d; }
+:root[data-campus-theme="light"] .c-conversation .c-bubble.mine { background: #ecded1; }
+:root[data-campus-theme="light"] .c-chart { border-color: var(--control-border); }
+:root[data-campus-theme="light"] .c-chart span { background: linear-gradient(#ad7857, #d7b49966); }
+:root[data-campus-theme="light"] .c-progress { background: #e1d8ca; }
+:root[data-campus-theme="light"] .c-progress span { background: #a86e4d; }
+:root[data-campus-theme="light"] .c-modal { background: var(--panel); border-color: var(--line); }
+:root[data-campus-theme="light"] .c-modal p { color: var(--subtle); }
+
+/* La fotografía y el video mantienen su tratamiento de luz. */
+:root[data-campus-theme="light"] :is(.c-feature, .c-feature-course, .c-video .c-play) { color: #f6f5f0; }
+:root[data-campus-theme="light"] .c-feature-course .c-progress { background: #56605b; }
+:root[data-campus-theme="light"] .c-feature-course .c-progress span { background: #e4f4ac; }
+:root[data-campus-theme="light"] .student-atlas :focus-visible { outline-color: var(--map-accent); }
+
+@media (max-width: 510px) {
+  .c-theme-toggle { width: 35px; min-height: 35px; padding: 0; }
+  .c-theme-label { display: none; }
+}
